@@ -30104,7 +30104,10 @@ function App() {
     let d = null;
     try { d = await loadData(); } catch (e) { console.warn('[load] could not decode stored data, starting clean:', e); d = null; }
     let resolved;
-    try { resolved = d ? mergeWithDefaults(d) : defaultData(); } catch (e) { resolved = defaultData(); }
+    // 1215M: a brand-new dashboard used to be saved with no schema version, so its FIRST reload ran
+    // every migration (1→14) on it and showed “Your data was upgraded to a newer format” to someone
+    // with nothing to upgrade. Fresh data is now brought to the current version up front.
+    try { resolved = d ? mergeWithDefaults(d) : migrateData(defaultData()); } catch (e) { resolved = defaultData(); }
     // Final guarantee: the data handed to the UI is always a complete object with a settings object.
     if (!resolved || typeof resolved !== 'object' || !resolved.settings || typeof resolved.settings !== 'object') resolved = defaultData();
     setData(resolved);
