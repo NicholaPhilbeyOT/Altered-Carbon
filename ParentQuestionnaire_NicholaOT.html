@@ -169,7 +169,7 @@
       <div class="field-row">
         <div class="field-group">
           <label class="field-label">Child's full name <span class="req">*</span></label>
-          <input type="text" class="field-input" placeholder="First and surname">
+          <input required type="text" class="field-input" placeholder="First and surname">
         </div>
         <div class="field-group">
           <label class="field-label">Preferred name / nickname</label>
@@ -179,7 +179,7 @@
       <div class="field-row thirds">
         <div class="field-group">
           <label class="field-label">Date of birth <span class="req">*</span></label>
-          <input type="date" class="field-input">
+          <input required type="date" class="field-input">
         </div>
         <div class="field-group">
           <label class="field-label">Gender</label>
@@ -192,7 +192,7 @@
         </div>
         <div class="field-group">
           <label class="field-label">Year group <span class="req">*</span></label>
-          <select class="field-input">
+          <select required class="field-input">
             <option value="">Select...</option>
             <option>Nursery</option><option>Reception</option>
             <option>Year 1</option><option>Year 2</option><option>Year 3</option>
@@ -205,7 +205,7 @@
       <div class="field-row">
         <div class="field-group">
           <label class="field-label">School name <span class="req">*</span></label>
-          <input type="text" class="field-input" placeholder="Full school name">
+          <input required type="text" class="field-input" placeholder="Full school name">
         </div>
         <div class="field-group">
           <label class="field-label">Class teacher</label>
@@ -219,7 +219,7 @@
         </div>
         <div class="field-group">
           <label class="field-label">GP name &amp; surgery <span class="req">*</span></label>
-          <input type="text" class="field-input" placeholder="e.g. Dr Patel, Clifton Down Surgery">
+          <input required type="text" class="field-input" placeholder="e.g. Dr Patel, Clifton Down Surgery">
         </div>
       </div>
       <div class="field-row single">
@@ -240,11 +240,11 @@
       <div class="field-row">
         <div class="field-group">
           <label class="field-label">Your full name <span class="req">*</span></label>
-          <input type="text" class="field-input" placeholder="First and surname">
+          <input required type="text" class="field-input" placeholder="First and surname">
         </div>
         <div class="field-group">
           <label class="field-label">Relationship to child <span class="req">*</span></label>
-          <select class="field-input">
+          <select required class="field-input">
             <option value="">Select...</option>
             <option>Mother</option><option>Father</option>
             <option>Stepmother</option><option>Stepfather</option>
@@ -256,17 +256,17 @@
       <div class="field-row">
         <div class="field-group">
           <label class="field-label">Best phone number <span class="req">*</span></label>
-          <input type="tel" class="field-input" placeholder="Mobile preferred">
+          <input required type="tel" class="field-input" placeholder="Mobile preferred">
         </div>
         <div class="field-group">
           <label class="field-label">Email address <span class="req">*</span></label>
-          <input type="email" class="field-input" placeholder="your@email.com">
+          <input required type="email" class="field-input" placeholder="your@email.com">
         </div>
       </div>
       <div class="field-row single">
         <div class="field-group">
           <label class="field-label">Home address <span class="req">*</span></label>
-          <textarea class="field-input" rows="2" placeholder="Street address, city, postcode"></textarea>
+          <textarea required class="field-input" rows="2" placeholder="Street address, city, postcode"></textarea>
         </div>
       </div>
       <div class="field-row single">
@@ -284,7 +284,7 @@
         <div class="field-group">
           <label class="field-label">Who is referring your child? <span class="req">*</span></label>
           <div class="radio-group">
-            <label class="radio-item"><input type="radio" name="referrer"> Self / family</label>
+            <label class="radio-item"><input required type="radio" name="referrer"> Self / family</label>
             <label class="radio-item"><input type="radio" name="referrer"> School / SENCO</label>
             <label class="radio-item"><input type="radio" name="referrer"> GP</label>
             <label class="radio-item"><input type="radio" name="referrer"> Paediatrician</label>
@@ -295,7 +295,7 @@
       <div class="field-row single">
         <div class="field-group">
           <label class="field-label">What challenges have you noticed your child experiencing with their development or daily functioning? <span class="req">*</span></label>
-          <textarea class="field-input" rows="5" placeholder="Please describe in your own words — e.g. challenges with handwriting, coordination, self-care, sensory sensitivities, attention, emotional regulation, social interaction..."></textarea>
+          <textarea required class="field-input" rows="5" placeholder="Please describe in your own words — e.g. challenges with handwriting, coordination, self-care, sensory sensitivities, attention, emotional regulation, social interaction..."></textarea>
         </div>
       </div>
       <div class="field-row single">
@@ -358,14 +358,16 @@
           <textarea class="field-input" rows="2" placeholder="e.g. Walked at 18 months, late talker, still working on toilet training — or 'all on track'"></textarea>
         </div>
       </div>
-      <div class="field-row">
+      <div class="field-row single">
         <div class="field-group">
           <label class="field-label">Any diagnosed conditions?</label>
-          <input type="text" class="field-input" placeholder="e.g. ADHD, autism, DCD, cerebral palsy, anxiety, hypermobility — or 'none'">
+          <textarea class="field-input" placeholder="e.g. ADHD, autism, DCD, cerebral palsy, anxiety, hypermobility — or 'none'" rows="2"></textarea>
         </div>
+      </div>
+      <div class="field-row single">
         <div class="field-group">
           <label class="field-label">Any conditions being investigated / awaiting diagnosis?</label>
-          <input type="text" class="field-input" placeholder="e.g. ADHD assessment pending with CAMHS">
+          <textarea class="field-input" placeholder="e.g. ADHD assessment pending with CAMHS" rows="2"></textarea>
         </div>
       </div>
       <div class="field-row">
@@ -607,8 +609,8 @@
       <div class="section-heading purple">🏥 Section 4 — Developmental &amp; Medical History</div>
       <div class="q-card"><div class="q-num">Q22 <span class="q-type">Text · Long</span></div><div class="q-text">Any pregnancy or birth complications?</div></div>
       <div class="q-card"><div class="q-num">Q23 <span class="q-type">Text · Long</span></div><div class="q-text">Were any developmental milestones delayed?</div></div>
-      <div class="q-card"><div class="q-num">Q24 <span class="q-type">Text · Short</span></div><div class="q-text">Any diagnosed conditions?</div></div>
-      <div class="q-card"><div class="q-num">Q25 <span class="q-type">Text · Short</span></div><div class="q-text">Any conditions being investigated / awaiting diagnosis?</div></div>
+      <div class="q-card"><div class="q-num">Q24 <span class="q-type">Text · Long</span></div><div class="q-text">Any diagnosed conditions?</div></div>
+      <div class="q-card"><div class="q-num">Q25 <span class="q-type">Text · Long</span></div><div class="q-text">Any conditions being investigated / awaiting diagnosis?</div></div>
       <div class="q-card"><div class="q-num">Q26 <span class="q-type">Text · Short</span></div><div class="q-text">Current medications (name, dose, reason)</div></div>
       <div class="q-card"><div class="q-num">Q27 <span class="q-type">Text · Short</span></div><div class="q-text">Known allergies</div></div>
       <div class="q-card"><div class="q-num">Q28 <span class="q-type">Text · Long</span></div><div class="q-text">Other professionals currently involved (SALT, CAMHS, physio, paediatrician etc.)</div></div>
@@ -827,13 +829,25 @@
   }
   function saveMyCopy(t){ _saveCopy(_captureForCopy(), t); }
   function handleSubmit() {
+    // Fields marked * are enforced (they were marked but never required, so the form could be
+    // sent blank and arrived as "New intake"). A radio group counts as filled when ANY option in
+    // it is ticked — a radio's own value is never empty, so checking .value would always pass.
     const required = document.querySelectorAll('#content-digital [required]');
-    let missing = 0;
+    let missing = 0, first = null;
     required.forEach(el => {
-      if (!el.value.trim()) { el.style.borderColor = '#D4821A'; missing++; }
-      else el.style.borderColor = '';
+      const isRadio = el.type === 'radio';
+      const empty = isRadio
+        ? !document.querySelector('#content-digital input[type=radio][name="' + el.name + '"]:checked')
+        : (el.type === 'checkbox' ? !el.checked : !String(el.value || '').trim());
+      const mark = isRadio ? (el.closest('.field-group') || el) : el;
+      if (empty) { if (isRadio) mark.style.outline = '2px solid #D4821A'; else el.style.borderColor = '#D4821A'; missing++; if (!first) first = mark; }
+      else { if (isRadio) mark.style.outline = ''; else el.style.borderColor = ''; }
     });
-    if (missing > 0) { alert(`Please complete all required fields (${missing} remaining).`); return; }
+    if (missing > 0) {
+      alert(`Please complete all required fields (${missing} remaining) — they are outlined in orange.`);
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior:'smooth', block:'center' });
+      return;
+    }
     (async () => {
       try {
         const SB_URL = 'https://hfeykelfvhnigkaemven.supabase.co';
@@ -891,5 +905,7 @@
   } catch(e){}
 })();
 </script>
+<style>.npot-fstamp{position:fixed;bottom:6px;right:8px;font:11px/1.3 system-ui,Arial,sans-serif;color:#9aa39c;background:rgba(255,255,255,.78);padding:2px 8px;border-radius:8px;pointer-events:none;z-index:99999}@media print{.npot-fstamp{display:none}}</style>
+<div class="npot-fstamp">form build 0619a</div>
 </body>
 </html>
