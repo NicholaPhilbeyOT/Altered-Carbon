@@ -1,76 +1,53 @@
-# ---------------------------------------------------------------------------
+# ─────────────────────────────────────────────────────────────────────────────
 # Supabase keep-alive — pings BOTH projects from GitHub's servers so neither
-# free-tier project reaches 7 days of inactivity and gets auto-paused.
+# free-tier project ever reaches 7 days of inactivity and gets auto-paused.
 # No laptop needed, no cron-job.org, no secrets (the publishable keys below are
 # the same public ones already baked into the site's HTML).
 #
-# THIS FILE LIVES IN:  NicholaPhilbeyOT/Altered-Carbon
-#                      .github/workflows/supabase-keepalive.yml
+# SETUP (one-time, via GitHub web UI on the Altered-Carbon repo):
+#  1. Repo → "Add file" → "Create new file"
+#  2. Name it exactly:   .github/workflows/supabase-keepalive.yml
+#     (typing the "/" characters creates the folders automatically)
+#  3. Paste this whole file in, commit to main.
+#  4. Open the repo's "Actions" tab → "Supabase keepalive" → "Run workflow"
+#     once by hand. Both steps should print HTTP 200.
 #
-# WHY IT WAS REWRITTEN (19 Sep 2026)
-# GitHub disables scheduled workflows after ~60 days with no repository
-# activity. The previous version relied on "normal dashboard build uploads keep
-# it alive" — but the last commit here was 19 July, so GitHub flagged it for
-# disabling and the keepalive was on borrowed time.
-#
-# A self-re-enable step cannot solve this: once GitHub disables the workflow it
-# stops running, so it can never call the enable API on itself. The only thing
-# that resets the clock is actual repository activity — so the final step now
-# commits a heartbeat file on every run. The workflow keeps itself alive.
-#
-# It runs every 3 days. Supabase pauses after 7, so a single missed run is
-# harmless. Check the Actions tab now and then to confirm it's green.
-# ---------------------------------------------------------------------------
+# NOTE: GitHub disables scheduled workflows after ~60 days without repo
+# activity — any commit (e.g. a dashboard build upload) re-enables them.
+# You upload builds more often than that, so in practice it stays on, but
+# glance at the Actions tab now and then to confirm it's green.
+# ─────────────────────────────────────────────────────────────────────────────
 name: Supabase keepalive
 
 on:
   schedule:
-    - cron: '0 9 */3 * *'
-  workflow_dispatch:
-
-# Needed so the heartbeat step can push its commit back to the repo.
-permissions:
-  contents: write
+    - cron: '0 9 */3 * *'   # 09:00 UTC every 3rd day — well inside the 7-day window
+  workflow_dispatch:         # manual "Run workflow" button
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Ping forms project (intake_submissions)
+      - name: Ping production project (practice_info — stays public after the 1215L lock)
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" \
-            "https://oufbdwbkurlepyskoooe.supabase.co/rest/v1/intake_submissions?select=id&limit=1" \
+            "https://oufbdwbkurlepyskoooe.supabase.co/rest/v1/practice_info?select=id&limit=1" \
             -H "apikey: sb_publishable_O8cX_cDWkZZKI4F-77T-2w_CeeTnRP0" \
             -H "Authorization: Bearer sb_publishable_O8cX_cDWkZZKI4F-77T-2w_CeeTnRP0")
-          echo "Forms project responded with HTTP $code"
+          echo "Production project responded with HTTP $code"
           if [ "$code" != "200" ] && [ "$code" != "206" ]; then
-            echo "::error::Forms-project ping did not return data (HTTP $code) - check the key or table."
+            echo "::error::Production-project ping did not return data (HTTP $code) — check the key or table."
             exit 1
           fi
 
-      - name: Ping main dashboard project (ot_data)
+      - name: Ping staging project (practice_info — stays public after the 1215L lock)
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" \
-            "https://hfeykelfvhnigkaemven.supabase.co/rest/v1/ot_data?select=id&limit=1" \
+            "https://hfeykelfvhnigkaemven.supabase.co/rest/v1/practice_info?select=id&limit=1" \
             -H "apikey: sb_publishable_NKliCgQ-_WUhGOxUg6g6aw_KOVM7K_K" \
             -H "Authorization: Bearer sb_publishable_NKliCgQ-_WUhGOxUg6g6aw_KOVM7K_K")
-          echo "Main project responded with HTTP $code"
+          echo "Staging project responded with HTTP $code"
           if [ "$code" != "200" ] && [ "$code" != "206" ]; then
-            echo "::error::Main-project ping did not return data (HTTP $code) - check the key or table."
+            echo "::error::Staging-project ping did not return data (HTTP $code) — check the key or table."
             exit 1
           fi
-
-      # Runs even if a ping failed, so a bad key can never also silently kill the
-      # schedule 60 days later. A failed ping still fails the job and emails you.
-      - name: Heartbeat commit (resets GitHub's 60-day inactivity clock)
-        if: always()
-        run: |
-          mkdir -p .github
-          date -u +"Last Supabase keepalive run: %Y-%m-%d %H:%M:%S UTC" > .github/last-keepalive.txt
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/last-keepalive.txt
-          git diff --staged --quiet || git commit -m "chore: supabase keepalive heartbeat"
-          git push
